@@ -2,7 +2,9 @@
 
 在有权使用的图片中检测面部关键点，并返回结构化坐标。
 
-[English](https://github.com/AceDataCloud/FaceDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/8efa1d83-9b75-4562-b44a-af95ce563d05?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) · [下载工作流](https://raw.githubusercontent.com/AceDataCloud/FaceDify/main/docs/quickstart.dify.yml)
+[English](https://github.com/AceDataCloud/FaceDify/blob/main/README.md) · [服务和价格](https://platform.acedata.cloud/services/8efa1d83-9b75-4562-b44a-af95ce563d05?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
+
+> **第一次分析图片**：安装插件并配置 Ace API Key，在 Studio [导入示例工作流](https://raw.githubusercontent.com/AceDataCloud/FaceDify/v0.1.2/docs/quickstart.dify.yml)，选择凭据并点击 **Test Run**。使用有权处理的照片，在 `data` 查看人脸关键点。
 
 ## 1. 安装插件
 
@@ -102,8 +104,6 @@ https://platform2.cdn.acedata.cloud/seedream/00355681-7e81-49a4-a8fc-d2165fe1e9f
 | 参数错误、400 | 使用可访问的 HTTPS 人脸图片，选择关键点操作，Analyze Mode 填 1。 |
 | 429 限流 | 稍后再试并降低并发；不要打开付费生成的自动重试。 |
 | 超时或 5xx | 先核对请求历史再重试，必要时向支持提供请求的 Trace ID。 |
-
-[下载可导入工作流](https://github.com/AceDataCloud/FaceDify/raw/refs/heads/main/docs/quickstart.dify.yml)。在 Studio 导入后配置自己的凭据；文件不含任何 Key。
 
 ## 隐私、费用与支持
 
