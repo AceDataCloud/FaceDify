@@ -2,27 +2,27 @@
 
 # Face Transform for Dify
 
-Analyze facial keypoints in an authorized image.
+Detect facial keypoints in an image you have permission to process and return the landmark data.
 
-[Read in Simplified Chinese](README_zh_Hans.md) · [API and pricing](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/8efa1d83-9b75-4562-b44a-af95ce563d05?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/FaceDify/main/docs/quickstart.dify.yml)
 
 ## 1. Install
 
-Open [Face Transform](https://marketplace.dify.ai/plugin/acedatacloud/face) in Dify Marketplace, choose **Install**, and select your workspace. In Dify, open **Integrations → Tools → Tool Plugin → Face Transform**.
+Install [Face Transform](https://marketplace.dify.ai/plugin/acedatacloud/face) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/FaceDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
 
-If your Dify server cannot open Marketplace, ask its administrator to enable outbound access and plugin installation. The plugin needs HTTPS to `api.acedata.cloud`.
+The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
 ![Installed plugin in Dify](https://raw.githubusercontent.com/AceDataCloud/FaceDify/887fa46ee37d554be8e0be94f37d7413464e894c/_assets/tutorial/01-installed.png)
 
 ## 2. Get an API key with the correct access
 
 1. Sign in at [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen).
-2. Find **General application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. For this tutorial, check **Face Transform** access and current pricing/balance before generating. **Face Transform** access is restricted; this integration requires an application that already has access.
-3. If the **General application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
+2. Find **General Application**. If it is missing, choose **Initialize General Application**. Its API key can access multiple services your account is entitled to use. A service-specific key is limited to that service. Before the first run, check **Face Transform** access and current pricing and balance. **Face Transform** access is restricted; this integration requires an application that already has access.
+3. If the **General Application** card shows no key, select **Create API Key** first. Then click the copy icon marked **1** below to reuse the selected key. To create a separate Dify key, click **Manage Keys** marked **2**, then **Create**.
 
 ![Copy an existing API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/FaceDify/887fa46ee37d554be8e0be94f37d7413464e894c/_assets/tutorial/get-api-key-en.png)
 
-4. For a separate key created through **Manage Keys**, give it a name, such as `Dify tutorial`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include the synchronous API used here: `/face/analyze`.
+4. For a separate key created through **Manage Keys**, give it a name, such as `Dify`. Set expiration and usage/API restrictions only as needed, then click **Create**. Return to the key list or application card and copy the key. If **Allowed APIs** is enabled, include the synchronous API used here: `/face/analyze`.
 
 ![Create an optional separate key](https://raw.githubusercontent.com/AceDataCloud/FaceDify/887fa46ee37d554be8e0be94f37d7413464e894c/_assets/tutorial/create-api-key-en.png)
 
@@ -43,7 +43,7 @@ Open **Studio → Create → Create from Blank → Workflow**, name it, and crea
 
 **Start → Face Transform → Output**.
 
-Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the tool node **Face Transform** to match the screenshots. Leave Start inputs empty for this fixed first example. Keep **Retry on Failure** off on the generation node.
+Use the **+** button to add a **Tool**, select this plugin, and choose the exact action above. Rename the tool node **Face Transform** to match the screenshots. Leave Start inputs empty for this fixed first example. Leave **Retry on Failure** off on the tool node.
 
 ![Workflow connections](https://raw.githubusercontent.com/AceDataCloud/FaceDify/887fa46ee37d554be8e0be94f37d7413464e894c/_assets/tutorial/03-workflow.png)
 
@@ -95,9 +95,9 @@ Actual run example; your task ID and media URL will differ.
 | What you see | What to do |
 |---|---|
 | Authorization fails / 401 or 403 | Copy the full API token, remove `Bearer `, check service access, balance, expiration and Allowed APIs. |
-| Invalid parameter / 400 | Copy the exact example model, action, resolution and JSON shape. Do not combine unrelated action fields. |
+| Invalid parameter / 400 | Use a reachable HTTPS image with a visible face, choose Keypoints, and use Analyze Mode 1. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
-| Timeout / 5xx / failed task | Inspect the original task or request history before resubmitting. Contact support with task/trace ID, never your key. |
+| Timeout / 5xx | Check request history before trying again. Share the trace ID with support if available. |
 
 [Download the ready-to-import workflow](https://github.com/AceDataCloud/FaceDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio, then configure your own key; the file contains no credentials.
 
