@@ -8,7 +8,13 @@ Detect facial keypoints in an image you have permission to process and return th
 
 ## 1. Install
 
-Install [Face Transform](https://marketplace.dify.ai/plugin/acedatacloud/face) from Dify Marketplace. For a local install, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/FaceDify/releases/latest) and choose **Plugins → Install Plugins → Local Package** if your workspace supports local packages.
+### Install from Dify Marketplace
+
+Open [Face Transform](https://marketplace.dify.ai/plugin/acedatacloud/face) in Dify Marketplace, select **Install**, and choose your workspace.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/FaceDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
 
 The plugin needs outbound HTTPS access to `api.acedata.cloud`.
 
