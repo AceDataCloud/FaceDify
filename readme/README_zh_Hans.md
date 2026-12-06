@@ -1,12 +1,12 @@
-# Face Transform Dify 插件：手把手教程
+# Face Transform Dify 插件
 
-分析一张有权使用的人像图片中的人脸关键点。从获取 Key 开始，按下面步骤在 Dify 中看到第一次结果。截图来自 Dify CE 1.17.1 英文界面；新版本可能调整菜单位置。
+分析一张有权使用的人像图片中的人脸关键点。
 
 [English](https://github.com/AceDataCloud/FaceDify/blob/main/README.md) · [当前模型和价格](https://platform.acedata.cloud/models?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)
 
-## 1. 安装正确的插件
+## 1. 安装插件
 
-打开 [Face Transform 官方市场页](https://marketplace.dify.ai/plugin/acedatacloud/face)，确认作者是 **acedatacloud**，点击 **Install（安装）**并选择你的 Dify 工作区。回到 Dify，进入 **Integrations（集成）→ Tools（工具）→ Tool Plugin（工具插件）**，找到 **Face Transform**，卡片应显示 **From Marketplace**。
+在 Dify Marketplace 打开 [Face Transform](https://marketplace.dify.ai/plugin/acedatacloud/face)，点击 **Install（安装）**并选择工作区。在 Dify 中打开 **Integrations → Tools → Tool Plugin → Face Transform**。
 
 如果无法访问市场，请让 Dify 管理员检查安装权限和网络；插件需要能通过 HTTPS 连接 `api.acedata.cloud`。
 
