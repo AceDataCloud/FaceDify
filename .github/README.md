@@ -4,7 +4,9 @@
 
 Detect facial keypoints in an image you have permission to process and return the landmark data.
 
-[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/8efa1d83-9b75-4562-b44a-af95ce563d05?utm_source=github&utm_medium=referral&utm_campaign=evergreen) · [Download workflow](https://raw.githubusercontent.com/AceDataCloud/FaceDify/main/docs/quickstart.dify.yml)
+[Simplified Chinese](README_zh_Hans.md) · [Service and pricing](https://platform.acedata.cloud/services/8efa1d83-9b75-4562-b44a-af95ce563d05?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
+
+> **Analyze your first image.** Install the plugin and configure your Ace API key. [Import the example workflow](https://raw.githubusercontent.com/AceDataCloud/FaceDify/v0.1.2/docs/quickstart.dify.yml) in Studio, select your credential, and choose **Test Run**. Use a photo you have permission to process. The facial landmarks are in `data`.
 
 ## 1. Install
 
@@ -104,8 +106,6 @@ Actual run example; your task ID and media URL will differ.
 | Invalid parameter / 400 | Use a reachable HTTPS image with a visible face, choose Keypoints, and use Analyze Mode 1. |
 | HTTP 429 | Wait, reduce concurrency and check service limits; do not enable automatic paid retries. |
 | Timeout / 5xx | Check request history before trying again. Share the trace ID with support if available. |
-
-[Download the ready-to-import workflow](https://github.com/AceDataCloud/FaceDify/raw/refs/heads/main/docs/quickstart.dify.yml). Import it in Studio, then configure your own key; the file contains no credentials.
 
 ## Privacy, cost and support
 
