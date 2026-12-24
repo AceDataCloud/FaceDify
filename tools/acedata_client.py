@@ -525,6 +525,12 @@ class AceDataFaceClient:
 
 
 def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]) -> dict[str, Any]:
+    # The shared Dify field is numeric, but keypoints expects a version string.
+    version = params.get("face_model_version")
+    if endpoint["path"] == "/face/analyze" and type(version) in (int, float):
+        if not math.isfinite(version):
+            raise ValueError("Face Model Version must be finite.")
+        params["face_model_version"] = str(float(version))
     return params
 
 

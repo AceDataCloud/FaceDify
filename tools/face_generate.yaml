@@ -8,9 +8,9 @@ description:
   human:
     en_US: Analyze or transform faces with the Ace Data Cloud Face Transform API.
     zh_Hans: 通过 Ace Data Cloud 面部转换 API 分析或变换人脸。
-  llm: Analyze or transform faces with the Ace Data Cloud Face Transform API. For
-    asynchronous results, preserve task_id and use the task retrieval tool until completion.
-    A successful submission is not completed output.
+  llm: Choose the requested operation and use authorized images. Keypoints returns
+    structured analysis. For swap, use source_image_url and target_image_url.
+    If a swap is pending, keep its task ID and check the configured callback.
 parameters:
 - name: mode
   type: number
@@ -32,9 +32,9 @@ parameters:
     en_US: Image URL
     zh_Hans: 图片链接
   human_description:
-    en_US: $t(face_detect_live_image_url)
-    zh_Hans: $t(face_detect_live_image_url)
-  llm_description: $t(face_detect_live_image_url)
+    en_US: Provide an HTTPS URL for an authorized image. For swap, use the source and target fields.
+    zh_Hans: 填写已获授权图片的 HTTPS 地址。换脸时请填写源图和目标图。
+  llm_description: Provide an HTTPS URL for an authorized image. For swap, use the source and target fields.
 - name: face_model_version
   type: number
   required: false
@@ -43,9 +43,9 @@ parameters:
     en_US: Face Model Version
     zh_Hans: 人脸模型版本
   human_description:
-    en_US: $t(face_detect_live_face_model_version)
-    zh_Hans: $t(face_detect_live_face_model_version)
-  llm_description: $t(face_detect_live_face_model_version)
+    en_US: Optional numeric model version for keypoints or liveness detection.
+    zh_Hans: 关键点或活体检测可选填数字形式的模型版本。
+  llm_description: Optional numeric model version for keypoints or liveness detection.
 - name: need_rotate_detection
   type: number
   required: false
@@ -65,9 +65,9 @@ parameters:
     en_US: Smoothing
     zh_Hans: 磨皮
   human_description:
-    en_US: $t(face_beautify_smoothing)
-    zh_Hans: $t(face_beautify_smoothing)
-  llm_description: $t(face_beautify_smoothing)
+    en_US: Skin smoothing strength for beautify.
+    zh_Hans: 美颜时的磨皮强度。
+  llm_description: Skin smoothing strength for beautify.
 - name: whitening
   type: number
   required: false
@@ -76,9 +76,9 @@ parameters:
     en_US: Whitening
     zh_Hans: 美白
   human_description:
-    en_US: $t(face_beautify_whitening)
-    zh_Hans: $t(face_beautify_whitening)
-  llm_description: $t(face_beautify_whitening)
+    en_US: Skin brightening strength for beautify.
+    zh_Hans: 美颜时的美白强度。
+  llm_description: Skin brightening strength for beautify.
 - name: face_lifting
   type: number
   required: false
@@ -87,9 +87,9 @@ parameters:
     en_US: Face Lifting
     zh_Hans: 瘦脸
   human_description:
-    en_US: $t(face_beautify_face_lifting)
-    zh_Hans: $t(face_beautify_face_lifting)
-  llm_description: $t(face_beautify_face_lifting)
+    en_US: Face slimming strength for beautify.
+    zh_Hans: 美颜时的瘦脸强度。
+  llm_description: Face slimming strength for beautify.
 - name: eye_enlarging
   type: number
   required: false
@@ -98,9 +98,9 @@ parameters:
     en_US: Eye Enlarging
     zh_Hans: 大眼
   human_description:
-    en_US: $t(face_beautify_eye_enlarging)
-    zh_Hans: $t(face_beautify_eye_enlarging)
-  llm_description: $t(face_beautify_eye_enlarging)
+    en_US: Eye enlargement strength for beautify.
+    zh_Hans: 美颜时的大眼强度。
+  llm_description: Eye enlargement strength for beautify.
 - name: age_infos
   type: string
   required: false
@@ -109,11 +109,9 @@ parameters:
     en_US: Age Information
     zh_Hans: 年龄信息
   human_description:
-    en_US: 'Required for age. JSON array such as [{"age": 30}]. Enter a JSON array.
-      Enter a JSON array or object where applicable.'
-    zh_Hans: 'age 操作必填。JSON 数组，例如 [{"age": 30}]。 请填写 JSON 数组。 数组或对象请使用 JSON 格式。'
-  llm_description: 'Required for age. JSON array such as [{"age": 30}]. Enter a JSON
-    array. Enter a JSON array or object where applicable.'
+    en_US: 'For age, provide a JSON array such as [{"age": 30}].'
+    zh_Hans: 'age 操作必填，请输入 JSON 数组，例如 [{"age": 30}]。'
+  llm_description: 'Required for age. Example JSON array: [{"age": 30}].'
 - name: gender_infos
   type: string
   required: false
@@ -122,11 +120,9 @@ parameters:
     en_US: Gender Information
     zh_Hans: 性别信息
   human_description:
-    en_US: 'Required for gender. JSON array such as [{"gender": 1}]. Enter a JSON
-      array. Enter a JSON array or object where applicable.'
-    zh_Hans: 'gender 操作必填。JSON 数组，例如 [{"gender": 1}]。 请填写 JSON 数组。 数组或对象请使用 JSON 格式。'
-  llm_description: 'Required for gender. JSON array such as [{"gender": 1}]. Enter
-    a JSON array. Enter a JSON array or object where applicable.'
+    en_US: 'For gender, provide a JSON array such as [{"gender": 1}].'
+    zh_Hans: 'gender 操作必填，请输入 JSON 数组，例如 [{"gender": 1}]。'
+  llm_description: 'Required for gender. Example JSON array: [{"gender": 1}].'
 - name: timeout
   type: number
   required: false
@@ -135,9 +131,9 @@ parameters:
     en_US: Timeout
     zh_Hans: timeout
   human_description:
-    en_US: $t(face_swap_timeout)
-    zh_Hans: $t(face_swap_timeout)
-  llm_description: $t(face_swap_timeout)
+    en_US: Optional timeout for the swap operation.
+    zh_Hans: 换脸操作的可选超时时间。
+  llm_description: Optional timeout for the swap operation.
 - name: callback_url
   type: string
   required: false
@@ -146,9 +142,9 @@ parameters:
     en_US: Callback Url
     zh_Hans: 回调 URL
   human_description:
-    en_US: $t(face_swap_callback_url)
-    zh_Hans: $t(face_swap_callback_url)
-  llm_description: $t(face_swap_callback_url)
+    en_US: Optional trusted endpoint for the swap result.
+    zh_Hans: 可选填可信的换脸结果回调地址。
+  llm_description: Optional trusted endpoint for the swap result.
 - name: source_image_url
   type: string
   required: false
@@ -157,9 +153,9 @@ parameters:
     en_US: Source Image URL
     zh_Hans: 源图片链接
   human_description:
-    en_US: $t(face_swap_source_image_url)
-    zh_Hans: $t(face_swap_source_image_url)
-  llm_description: $t(face_swap_source_image_url)
+    en_US: HTTPS URL of the authorized source image for swap.
+    zh_Hans: 换脸时填写已获授权的源图 HTTPS 地址。
+  llm_description: HTTPS URL of the authorized source image for swap.
 - name: target_image_url
   type: string
   required: false
@@ -168,9 +164,9 @@ parameters:
     en_US: Target Image URL
     zh_Hans: 目标图片链接
   human_description:
-    en_US: $t(face_swap_target_image_url)
-    zh_Hans: $t(face_swap_target_image_url)
-  llm_description: $t(face_swap_target_image_url)
+    en_US: HTTPS URL of the authorized target image for swap.
+    zh_Hans: 换脸时填写已获授权的目标图 HTTPS 地址。
+  llm_description: HTTPS URL of the authorized target image for swap.
 - name: action
   type: select
   required: false
