@@ -92,7 +92,7 @@ A completed result has this shape (the URL below illustrates the field; use your
 
 ![Actual completed Dify result](https://raw.githubusercontent.com/AceDataCloud/FaceDify/887fa46ee37d554be8e0be94f37d7413464e894c/_assets/tutorial/06-result.png)
 
-Actual run example; your task ID and media URL will differ.
+To pass the full analysis to a downstream Object input, select **Face Transform → result**.
 
 ## Troubleshooting
 

@@ -317,3 +317,24 @@ def test_primary_audio_does_not_advertise_optional_unrendered_video():
         assert api.media_urls(value) == ["https://example.org/song.mp3"]
     else:
         assert "https://example.org/song.mp3" in api.media_urls(value)
+
+
+@pytest.mark.parametrize(
+    ("action", "version", "expected"),
+    [
+        ("keypoints", 3, "3.0"),
+        ("keypoints", 2.1, "2.1"),
+        ("keypoints", "3.0", "3.0"),
+        ("liveness", 3, 3),
+    ],
+)
+def test_face_version_uses_the_selected_api_type(action, version, expected):
+    _, _, body, *_ = Client("fixture").prepare(
+        "face_transform",
+        {
+            "action": action,
+            "image_url": "https://example.invalid/photo.jpg",
+            "face_model_version": version,
+        },
+    )
+    assert body["face_model_version"] == expected

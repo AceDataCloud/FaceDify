@@ -92,7 +92,7 @@ https://platform2.cdn.acedata.cloud/seedream/00355681-7e81-49a4-a8fc-d2165fe1e9f
 
 ![真实Dify成功结果](https://raw.githubusercontent.com/AceDataCloud/FaceDify/887fa46ee37d554be8e0be94f37d7413464e894c/_assets/tutorial/06-result.png)
 
-实际运行示例；你的任务 ID 和链接会不同。
+如需将完整分析结果传给下游的 Object 输入，请选择 **面部转换 → result**。
 
 ## 常见问题
 
